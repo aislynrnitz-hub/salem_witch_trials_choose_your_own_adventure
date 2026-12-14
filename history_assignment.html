@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3eddf">
+  <title>Salem, 1692 — A Story of Choices</title>
+  <link rel="stylesheet" href="history_styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#" id="home-link">A living history project</a>
+    <span class="masthead-note">Salem Village · 1692</span>
+  </header>
+
+  <main>
+    <section class="intro" id="intro" aria-labelledby="page-title">
+      <p class="eyebrow">An interactive historical story</p>
+      <h1 id="page-title">Salem,<br>1692</h1>
+      <p class="lede">A season of fear changes a community. Step into the story as yourself, make choices, and discover the kind of neighbor you become.</p>
+      <figure class="historical-image intro-image">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/The_witch_house_salem_2009.JPG/960px-The_witch_house_salem_2009.JPG" alt="The Witch House in Salem, photographed in 2009." loading="lazy" decoding="async">
+        <figcaption>The Witch House in a modern photograph. This surviving Salem building is associated with the witch trials, but this image is not a view of Salem Village in 1692. Photo by chensiyuan, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:The_witch_house_salem_2009.JPG" target="_blank" rel="noopener noreferrer">image source</a>.</figcaption>
+      </figure>
+      <div class="intro-rule" aria-hidden="true"></div>
+      <p>You are a fictional resident of Salem Village, not a person from the historical record. Across five moments, your decisions shape what you notice, who you help, and what you carry forward.</p>
+      <p class="notice"><strong>A note on history:</strong> The real accusations, trials, and deaths are documented events. Your choices shape your personal story; they do not rewrite what happened to real people. Accusations in the game are not presented as proof of witchcraft.</p>
+
+      <form class="name-form" id="name-form">
+        <div class="field">
+          <label for="player-name">What should we call you?</label>
+          <input id="player-name" name="player-name" autocomplete="given-name" maxlength="32" placeholder="Enter your name" required>
+        </div>
+        <button class="button" type="submit">Begin the story <span aria-hidden="true">&nbsp;→</span></button>
+      </form>
+
+      <details class="sources">
+        <summary>Historical sources &amp; notes</summary>
+        <ul>
+          <li><a href="https://salem.lib.virginia.edu/overview.html" target="_blank" rel="noopener noreferrer">Overview of the Salem Witch Trials</a>, University of Virginia. It notes that nearly fifty people confessed, most to avoid immediate trial, and that the later court eventually cleared the jails.</li>
+          <li><a href="https://salem.lib.virginia.edu/intro.html" target="_blank" rel="noopener noreferrer">Salem Witch Trials Documentary Archive and Transcription Project</a>, University of Virginia. Its searchable records help distinguish surviving testimony from later interpretation.</li>
+          <li><a href="https://salem.lib.virginia.edu/letters/to_cotton1.html" target="_blank" rel="noopener noreferrer">Cotton Mather to John Cotton, August 5, 1692</a>. A contemporary letter showing one minister's providential interpretation of executions and confessions; it is a viewpoint, not a neutral account.</li>
+          <li><a href="https://salem.lib.virginia.edu/n44a.html" target="_blank" rel="noopener noreferrer">Examination of Daniel Eames, August 13, 1692</a>. A court record that can inform courtroom scenes while keeping accusations distinct from established fact.</li>
+          <li><a href="https://salem.lib.virginia.edu/letters/higginson_letter.html" target="_blank" rel="noopener noreferrer">John Higginson to his son Nathaniel, August 31, 1698</a>. A later account of Salem's economic and family hardship, useful for the aftermath rather than as a contemporaneous 1692 scene.</li>
+          <li>Stacy Schiff, <cite>The Witches: Salem, 1692</cite> (2016). Secondary context for community tensions and the wider setting; check specific claims against the book.</li>
+          <li><a href="https://doi.org/10.1086/735121" target="_blank" rel="noopener noreferrer">Steven Marrone, “Science and Specters at Salem”</a>, <cite>The Sixteenth Century Journal</cite> 56, no. 2 (2025): 432–34. Context for the period's approaches to evidence and spectral testimony.</li>
+          <li>Katherine A. Hermes and Beth M. Caruso, “Between God and Satan,” <cite>Connecticut History Review</cite> 61, no. 2 (2022): 42–82. Context for ministers' religious worldviews. <a href="https://doi.org/10.5406/26395991.61.2.04" target="_blank" rel="noopener noreferrer">DOI</a>.</li>
+          <li>Stefanie Schnitzer Mills, “The Belief in Evil and Its Redefinition during the Salem Witch Trials” (2019). Useful for discussing changing interpretations of evil and the trials' aftermath. <a href="https://doi.org/10.1163/9789004398153_008" target="_blank" rel="noopener noreferrer">DOI</a>.</li>
+          <li>Allison Schottenstein, “‘The Devil Made Me Do It’: Re-Examining the Salem Witch Trials Assignment Through a Modern Point of View,” <cite>AURCO Journal</cite> 32 (2026): 138–52. Informs the reflective questions shown after the story.</li>
+        </ul>
+        <p>The game's suspicion score and two-refusal threshold are invented rules. Historical accounts describe confessions used to avoid immediate trial and later proceedings that cleared jails; they do not establish that every confessor was instantly released or personally forgiven.</p>
+      </details>
+    </section>
+
+    <section id="game" aria-live="polite" hidden>
+      <div class="game-top">
+        <p class="eyebrow" id="player-greeting">Your story</p>
+        <span class="player-name">Historical events · your choices</span>
+      </div>
+      <div class="progress-copy">
+        <span id="chapter-count">Chapter 1 of 5</span>
+        <span id="progress-label">Your path</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Story progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <article class="story-card" id="story-card" aria-labelledby="chapter-title">
+        <figure class="historical-image" id="chapter-image-figure">
+          <img id="chapter-image" alt="" loading="lazy" decoding="async">
+          <figcaption id="chapter-image-caption"></figcaption>
+        </figure>
+        <div id="chapter-content">
+          <p class="eyebrow" id="chapter-date"></p>
+          <h2 id="chapter-title" tabindex="-1"></h2>
+          <div class="story-copy" id="chapter-copy"></div>
+          <div id="history-panel" class="history" hidden>
+            <p class="history-title">The path you have taken</p>
+            <ul id="history-list"></ul>
+          </div>
+          <p class="notice" id="context-note"></p>
+          <h3>What will you do?</h3>
+          <div class="choices" id="choices"></div>
+          <div class="after-choice" id="choice-result" role="status" hidden></div>
+          <div class="story-footer">
+            <span class="player-name" id="choice-hint">Choose one response to continue.</span>
+            <button class="button" id="continue-button" type="button" hidden>Continue <span aria-hidden="true">&nbsp;→</span></button>
+          </div>
+        </div>
+        <section class="accusation-panel" id="accusation-panel" aria-labelledby="accusation-title" hidden>
+          <p class="eyebrow" id="accusation-date"></p>
+          <h2 id="accusation-title" tabindex="-1">An accusation turns toward you</h2>
+          <p class="story-copy" id="accusation-copy"></p>
+          <p class="notice">This branch is fictional. Nearly fifty people confessed historically, most to avoid immediate trial; confession did not prove guilt or guarantee release. The later court eventually cleared the jails.</p>
+          <div class="choices" id="accusation-choices"></div>
+          <form class="accusation-form" id="accusation-form" hidden>
+            <div class="field">
+              <label for="accused-neighbor">Name a neighbor</label>
+              <input id="accused-neighbor" maxlength="32" placeholder="Use a fictional name" required>
+            </div>
+            <div class="field">
+              <label for="accusation-reason">What is your character's reason or claimed observation?</label>
+              <textarea id="accusation-reason" maxlength="240" rows="4" placeholder="Give your character's reason" required></textarea>
+            </div>
+            <p class="notice">Use can use anyone. Your accusation is not evidence and does not change any documented case.</p>
+            <div class="story-footer">
+              <button class="button" type="submit">Submit accusation</button>
+              <button class="text-button" id="cancel-accusation" type="button">Choose another response</button>
+            </div>
+          </form>
+          <div class="after-choice" id="accusation-result" role="status" hidden></div>
+          <div class="story-footer">
+            <span class="player-name" id="accusation-hint">Choose how you will answer.</span>
+            <button class="button" id="accusation-continue" type="button" hidden>Continue <span aria-hidden="true">&nbsp;→</span></button>
+          </div>
+        </section>
+        <section class="ending-card" id="ending" aria-labelledby="ending-title" hidden>
+          <p class="eyebrow">The story you shaped</p>
+          <h2 id="ending-title" tabindex="-1"></h2>
+          <p class="ending-copy" id="ending-copy"></p>
+          <p class="ending-note" id="ending-note"></p>
+          <p class="ending-note" id="ending-branch-note"></p>
+          <p class="notice ending-debrief">After the story: Which mattered most in your choices—community approval, caring for neighbors, or asking what counted as evidence? This is a reflection on the story, not a claim that 1692 and the present are the same.</p>
+          <button class="button" id="restart-button" type="button">Play again</button>
+        </section>
+      </article>
+      <details class="sources">
+        <summary>Historical sources &amp; notes</summary>
+        <ul>
+          <li><a href="https://salem.lib.virginia.edu/overview.html" target="_blank" rel="noopener noreferrer">Overview of the Salem Witch Trials</a>, University of Virginia. It notes that nearly fifty people confessed, most to avoid immediate trial, and that the later court eventually cleared the jails.</li>
+          <li><a href="https://salem.lib.virginia.edu/intro.html" target="_blank" rel="noopener noreferrer">Salem Witch Trials Documentary Archive and Transcription Project</a>, University of Virginia. Its searchable records help distinguish surviving testimony from later interpretation.</li>
+          <li><a href="https://salem.lib.virginia.edu/letters/to_cotton1.html" target="_blank" rel="noopener noreferrer">Cotton Mather to John Cotton, August 5, 1692</a>. A contemporary letter showing one minister's providential interpretation of executions and confessions; it is a viewpoint, not a neutral account.</li>
+          <li><a href="https://salem.lib.virginia.edu/n44a.html" target="_blank" rel="noopener noreferrer">Examination of Daniel Eames, August 13, 1692</a>. A court record that can inform courtroom scenes while keeping accusations distinct from established fact.</li>
+          <li><a href="https://salem.lib.virginia.edu/letters/higginson_letter.html" target="_blank" rel="noopener noreferrer">John Higginson to his son Nathaniel, August 31, 1698</a>. A later account of Salem's economic and family hardship, useful for the aftermath rather than as a contemporaneous 1692 scene.</li>
+          <li>Stacy Schiff, <cite>The Witches: Salem, 1692</cite> (2016). Secondary context for community tensions and the wider setting; check specific claims against the book.</li>
+          <li><a href="https://doi.org/10.1086/735121" target="_blank" rel="noopener noreferrer">Steven Marrone, “Science and Specters at Salem”</a>, <cite>The Sixteenth Century Journal</cite> 56, no. 2 (2025): 432–34. Context for the period's approaches to evidence and spectral testimony.</li>
+          <li>Katherine A. Hermes and Beth M. Caruso, “Between God and Satan,” <cite>Connecticut History Review</cite> 61, no. 2 (2022): 42–82. Context for ministers' religious worldviews. <a href="https://doi.org/10.5406/26395991.61.2.04" target="_blank" rel="noopener noreferrer">DOI</a>.</li>
+          <li>Stefanie Schnitzer Mills, “The Belief in Evil and Its Redefinition during the Salem Witch Trials” (2019). Useful for discussing changing interpretations of evil and the trials' aftermath. <a href="https://doi.org/10.1163/9789004398153_008" target="_blank" rel="noopener noreferrer">DOI</a>.</li>
+          <li>Allison Schottenstein, “‘The Devil Made Me Do It’: Re-Examining the Salem Witch Trials Assignment Through a Modern Point of View,” <cite>AURCO Journal</cite> 32 (2026): 138–52. Informs the reflective questions shown after the story.</li>
+        </ul>
+        <p>The game's suspicion score and two-refusal threshold are invented rules. Historical accounts describe confessions used to avoid immediate trial and later proceedings that cleared jails; they do not establish that every confessor was instantly released or personally forgiven.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">Historical events and case records are identified in the story notes. Salem Village was distinct from the town of Salem.</footer>
+
+  <script>
+    // Edit these scenes and choices to customize the story.
+    const chapters = [
+      {
+        date: "Late winter, 1692",
+        title: "Rumors in the village",
+        paragraphs: [
+          "Reports of strange fits in the household of Reverend Samuel Parris have unsettled Salem Village. By the end of February, warrants name Tituba, Sarah Good, and Sarah Osborne; their examinations begin on March 1.",
+          "You stand among the neighbors trying to decide how to respond as fear spreads."
+        ],
+        note: "Historical record: warrants named Tituba, Sarah Good, and Sarah Osborne; their examinations began on March 1, 1692.",
+        image: {
+          src: "https://upload.wikimedia.org/wikipedia/commons/c/c1/Witch_house_Salem_1906.jpg",
+          alt: "The Witch House in Salem in a photograph from 1906.",
+          caption: "The Witch House photographed in 1906, more than two centuries after the trials. It is associated with magistrate Jonathan Corwin; this image is not a view of Salem Village in 1692.",
+          credit: "Detroit Publishing Co.",
+          license: "Public domain",
+          licenseUrl: "https://commons.wikimedia.org/wiki/File:Witch_house_Salem_1906.jpg",
+          source: "https://commons.wikimedia.org/wiki/File:Witch_house_Salem_1906.jpg"
+        },
+        choices: [
+          {
+            title: "Find out what was witnessed firsthand.",
+            detail: "You ask which details neighbors saw themselves and which reached them as rumor. Your questions draw notice from those eager for certainty.",
+            result: "You notice that the same story changes as it passes from house to house.",
+            effect: { record: 1, suspicion: 1 }
+          },
+          {
+            title: "Offer a kindness without asking for a story.",
+            detail: "You bring a meal or help with a day's work, letting your neighbor decide what to share.",
+            result: "The ordinary help eases one household's burden for a while.",
+            effect: { care: 1 }
+          },
+          {
+            title: "Turn the talk back to the day's work.",
+            detail: "When names begin circulating, you change the subject rather than pass on a claim.",
+            result: "You avoid adding another version of the rumor, though the talk continues without you.",
+            effect: { caution: 1 }
+          },
+          {
+            title: "Ask the meetinghouse for practical help.",
+            detail: "You suggest that the congregation check on households unsettled by the reports.",
+            result: "Neighbors consider how prayer, food, and daily work might support one another.",
+            effect: { care: 1 }
+          }
+        ]
+      },
+      {
+        date: "March, 1692",
+        title: "An examination in public",
+        paragraphs: [
+          "The accused are questioned before magistrates and a gathered crowd. In this world of strong religious belief and uncertain explanations, reports of invisible attacks and fits are treated seriously.",
+          "Tituba, an enslaved woman in the Parris household, confesses. A confession could redirect suspicion, but it does not make the accusations reliable or the proceedings fair."
+        ],
+        note: "The surviving records preserve testimony and court documents, but they do not give us a neutral or complete account of every person's experience.",
+        image: {
+          src: "https://upload.wikimedia.org/wikipedia/commons/a/a3/PetitionForBailFromAccusedWitches.jpg",
+          alt: "A surviving 1692 petition for bail from people accused of witchcraft.",
+          caption: "A 1692 petition for bail from accused people. The document records a request for release; it is not proof of guilt.",
+          credit: "John Davis Batchelder Autograph Collection, Library of Congress",
+          license: "Public domain",
+          licenseUrl: "https://commons.wikimedia.org/wiki/File:PetitionForBailFromAccusedWitches.jpg",
+          source: "https://commons.wikimedia.org/wiki/File:PetitionForBailFromAccusedWitches.jpg",
+          document: true
+        },
+        choices: [
+          {
+            title: "Listen for the exact question and answer.",
+            detail: "At the public examination, you attend to what the magistrates ask and how the accused respond.",
+            result: "You see how quickly a question, an answer, and a crowd's reaction can become one story.",
+            effect: { record: 1 }
+          },
+          {
+            title: "Wait outside to help a family after questioning.",
+            detail: "You offer an escort home or help with an errand, without pressing them to explain the hearing.",
+            result: "Your attention shifts from the crowd's spectacle to the people who must live with it.",
+            effect: { care: 1 }
+          },
+          {
+            title: "Ask how an unseen attack can be tested.",
+            detail: "You respectfully ask what could confirm an accusation that no one can see.",
+            result: "Your question draws notice, but it does not change what the magistrates accept as evidence.",
+            effect: { caution: 1, suspicion: 1 }
+          },
+          {
+            title: "Offer a statement about what you personally know.",
+            detail: "You tell the magistrate about your ordinary dealings with a neighbor, not what the crowd has repeated.",
+            result: "Your name is entered among the community's testimony; others will decide what weight to give it.",
+            effect: { record: 1, suspicion: 1 }
+          }
+        ]
+      },
+      {
+        date: "Spring, 1692",
+        title: "The circle widens",
+        paragraphs: [
+          "Accusations spread beyond Salem Village into other communities. More people are jailed, and families face the cost of separation, suspicion, and confinement.",
+          "On May 27, Governor William Phips commissions a special court, the Court of Oyer and Terminer, to hear the cases."
+        ],
+        note: "Historical record: Phips commissioned the Court of Oyer and Terminer on May 27, 1692. Accusations and jailings extended beyond Salem Village.",
+        image: {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Danvers_victims_memorial%2C_book_and_chains.jpg/960px-Danvers_victims_memorial%2C_book_and_chains.jpg",
+          alt: "A modern memorial to the Salem witch trial victims featuring a book and symbolic chains.",
+          caption: "A modern memorial in Danvers, Massachusetts, with a book and symbolic chains. These are contemporary memorial elements, not objects from the 1692 trials.",
+          credit: "Francis Helminski",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source: "https://commons.wikimedia.org/wiki/File:Danvers_victims_memorial,_book_and_chains.jpg"
+        },
+        choices: [
+          {
+            title: "Make a calendar of hearings and jail visits.",
+            detail: "You keep dates and names straight as accusations spread to other communities.",
+            result: "A clear timeline helps you follow a case without filling gaps with rumor.",
+            effect: { record: 1 }
+          },
+          {
+            title: "Take over a jailed neighbor's daily chores.",
+            detail: "You tend an animal or help with a household task while the family is separated.",
+            result: "The work still needs doing; your help keeps one more burden from falling on the family.",
+            effect: { care: 1 }
+          },
+          {
+            title: "Decline to sign a charge you cannot support.",
+            detail: "You will not attach your name to an accusation based only on what others have said.",
+            result: "Your refusal may set you apart, but it does not stop the court from proceeding.",
+            effect: { caution: 1, suspicion: 1 }
+          },
+          {
+            title: "Carry provisions to a household in Andover.",
+            detail: "Accusations have reached other communities, and a family there needs help with daily supplies.",
+            result: "The journey makes clear that the crisis now reaches far beyond your own village.",
+            effect: { care: 1 }
+          }
+        ]
+      },
+      {
+        date: "June–September, 1692",
+        title: "Judgment and loss",
+        paragraphs: [
+          "Bridget Bishop is convicted and hanged on June 10, the first person executed in the Salem trials. By the end of September, eighteen more people have been hanged. In an August 5 letter, Cotton Mather wrote, “Our good God is working of miracles,” interpreting confessions through his religious beliefs.",
+          "The August 13 examination of Daniel Eames preserved both accusations and his denial. On September 19, Giles Corey dies after being pressed with stones when he refuses to enter a plea. These records show what people said and what the court did; they do not prove the supernatural claims."
+        ],
+        note: "Nineteen people were hanged in all. Giles Corey was pressed to death; five other people died in jail. No choice in this story changes those documented outcomes.",
+        image: {
+          src: "https://upload.wikimedia.org/wikipedia/commons/9/9d/Ann_Pudeator.jpg",
+          alt: "A modern memorial marker for Ann Pudeator, who was executed in 1692.",
+          caption: "A modern memorial marker for Ann Pudeator, who was executed in 1692. It is a later memorial, not a contemporary grave marker.",
+          credit: "CT",
+          license: "CC0",
+          licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          source: "https://commons.wikimedia.org/wiki/File:Ann_Pudeator.jpg"
+        },
+        choices: [
+          {
+            title: "Separate accusation, verdict, and execution in your account.",
+            detail: "You note who was accused, who was convicted, and when executions took place.",
+            result: "Your account preserves the difference between a charge and a proven fact.",
+            effect: { record: 1 }
+          },
+          {
+            title: "Carry help to a bereaved household.",
+            detail: "After an execution, you bring what the family needs and let them speak—or not.",
+            result: "You cannot undo a loss, but you can make sure practical needs are not overlooked.",
+            effect: { care: 1 }
+          },
+          {
+            title: "Pause before treating a confession as proof.",
+            detail: "You remember that fear of punishment can shape what a person says.",
+            result: "You do not mistake a confession reported in a letter for an impartial account of events.",
+            effect: { caution: 1 }
+          },
+          {
+            title: "Ask how the minister understands the confessions.",
+            detail: "You listen to a religious interpretation of the executions and the claims made in court.",
+            result: "You hear how belief shapes the meaning people give these events, without mistaking belief for proof.",
+            effect: { record: 1 }
+          }
+        ]
+      },
+      {
+        date: "October, 1692–May, 1693",
+        title: "After the accusations",
+        paragraphs: [
+          "In October 1692, Phips dissolves the Court of Oyer and Terminer. A different court hears remaining cases in 1693, and many defendants are acquitted. This was not an immediate blanket pardon; the crisis did not end neatly for people who had lost family, safety, or homes.",
+          "In a letter to his son dated 1698, Salem minister John Higginson described declining trade, heavy taxes, and hardships in his own family. His account offers a later, personal view of the aftermath.",
+          "Families faced the consequences of imprisonment, executions, and suspicion. Public reassessment came gradually, not as a simple return to ordinary life."
+        ],
+        note: "The Salem Witch Trials Digital Archive dates the episode from late February 1692 to May 1693 and documents the later proceedings.",
+        image: {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Danvers_victims_memorial%2C_principal_inscription.jpg/960px-Danvers_victims_memorial%2C_principal_inscription.jpg",
+          alt: "The principal inscription at a modern memorial to victims of the 1692 witchcraft trials in Danvers.",
+          caption: "The inscription at a modern memorial to victims of the 1692 trials in Danvers, Massachusetts, photographed in 2019.",
+          credit: "Francis Helminski",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source: "https://commons.wikimedia.org/wiki/File:Danvers_victims_memorial,_principal_inscription.jpg"
+        },
+        choices: [
+          {
+            title: "Preserve the court record beside later letters.",
+            detail: "You keep accounts from different years together, noting who wrote them and when.",
+            result: "Readers after you can compare a court proceeding with a later, personal account of Salem.",
+            effect: { record: 1 }
+          },
+          {
+            title: "Help a household resume life after imprisonment.",
+            detail: "You offer help with work and daily needs as a released neighbor returns home.",
+            result: "Rebuilding begins with practical needs, even when trust is still damaged.",
+            effect: { care: 1 }
+          },
+          {
+            title: "Resist a new round of blame over the trials.",
+            detail: "When neighbors argue about who is responsible, you ask them to distinguish evidence from anger.",
+            result: "You cannot settle every dispute, but you refuse to turn grief into another accusation.",
+            effect: { caution: 1 }
+          },
+          {
+            title: "Help a household record its losses.",
+            detail: "You list debts, court expenses, and property losses without promising they will be repaid.",
+            result: "The account may help the family seek relief later, even though it cannot restore what was lost.",
+            effect: { record: 1 }
+          }
+        ]
+      }
+    ];
+
+    const endings = {
+      record: {
+        title: "A keeper of the record",
+        copy: "You chose to observe carefully and preserve what could be known. Your story ends with a record that separates testimony from rumor and remembers the people behind the accusations."
+      },
+      care: {
+        title: "A neighbor who stayed",
+        copy: "You chose presence and practical care. Your story ends with relationships tended through a season when fear made it easy to turn away."
+      },
+      caution: {
+        title: "A voice of restraint",
+        copy: "You chose not to add certainty where evidence was weak. Your story ends with a commitment to question claims that can endanger others."
+      }
+    };
+
+    const documentedOutcomesNote = "Historical record: The Salem witchcraft crisis lasted from 1692 into 1693. Nineteen people were hanged; Giles Corey was pressed to death after refusing to enter a plea; and five people died in jail. In October 1692, Governor William Phips dissolved the Court of Oyer and Terminer. A different court heard remaining cases in 1693; many defendants were acquitted, and the jails were eventually cleared. Nearly fifty people confessed, most to avoid immediate trial, but confession did not prove guilt or guarantee immediate release. Legal release also did not mean every neighbor forgave the person.";
+    const documentedExecutionNote = documentedOutcomesNote + " Your character and any neighbor you name are fictional and do not change a documented person's case.";
+
+    const intro = document.getElementById("intro");
+    const game = document.getElementById("game");
+    const nameInput = document.getElementById("player-name");
+    const chapterDate = document.getElementById("chapter-date");
+    const chapterTitle = document.getElementById("chapter-title");
+    const chapterCopy = document.getElementById("chapter-copy");
+    const contextNote = document.getElementById("context-note");
+    const choicesEl = document.getElementById("choices");
+    const historyPanel = document.getElementById("history-panel");
+    const historyList = document.getElementById("history-list");
+    const resultEl = document.getElementById("choice-result");
+    const continueButton = document.getElementById("continue-button");
+    const chapterCount = document.getElementById("chapter-count");
+    const progressTrack = document.querySelector(".progress-track");
+    const progressFill = document.getElementById("progress-fill");
+    const chapterContent = document.getElementById("chapter-content");
+    const chapterImage = document.getElementById("chapter-image");
+    const chapterImageCaption = document.getElementById("chapter-image-caption");
+    const ending = document.getElementById("ending");
+    const endingTitle = document.getElementById("ending-title");
+    const endingCopy = document.getElementById("ending-copy");
+    const endingNote = document.getElementById("ending-note");
+    const endingBranchNote = document.getElementById("ending-branch-note");
+    const playerGreeting = document.getElementById("player-greeting");
+    const accusationPanel = document.getElementById("accusation-panel");
+    const accusationDate = document.getElementById("accusation-date");
+    const accusationTitle = document.getElementById("accusation-title");
+    const accusationCopy = document.getElementById("accusation-copy");
+    const accusationChoices = document.getElementById("accusation-choices");
+    const accusationForm = document.getElementById("accusation-form");
+    const accusationResult = document.getElementById("accusation-result");
+    const accusationContinue = document.getElementById("accusation-continue");
+    const accusationHint = document.getElementById("accusation-hint");
+    const accusedNeighbor = document.getElementById("accused-neighbor");
+    const accusationReason = document.getElementById("accusation-reason");
+
+    let playerName = "";
+    let chapterIndex = 0;
+    let selectedChoices = [];
+    let scores = { record: 0, care: 0, caution: 0, suspicion: 0 };
+    let hasChosen = false;
+    let isAccused = false;
+    let hasConfessed = false;
+    let refusalCount = 0;
+    let accusationRound = 0;
+    let lastAccusationChapter = -1;
+    let pendingExecution = false;
+    let accusedNeighbors = [];
+
+    function makeTextElement(tagName, className, text) {
+      const element = document.createElement(tagName);
+      if (className) element.className = className;
+      element.textContent = text;
+      return element;
+    }
+
+    function renderChapterImage(image) {
+      chapterImage.src = image.src;
+      chapterImage.alt = image.alt;
+      chapterImage.classList.toggle("document-image", Boolean(image.document));
+      chapterImageCaption.replaceChildren(
+        document.createTextNode(image.caption + " Photo credit: " + image.credit + " (" + image.license + "). Source: ")
+      );
+
+      const sourceLink = document.createElement("a");
+      sourceLink.href = image.source;
+      sourceLink.target = "_blank";
+      sourceLink.rel = "noopener noreferrer";
+      sourceLink.textContent = "Wikimedia Commons";
+      chapterImageCaption.appendChild(sourceLink);
+
+      if (image.licenseUrl !== image.source) {
+        chapterImageCaption.appendChild(document.createTextNode(". License: "));
+        const licenseLink = document.createElement("a");
+        licenseLink.href = image.licenseUrl;
+        licenseLink.target = "_blank";
+        licenseLink.rel = "noopener noreferrer";
+        licenseLink.textContent = image.license;
+        chapterImageCaption.appendChild(licenseLink);
+      }
+
+      chapterImageCaption.appendChild(document.createTextNode("."));
+    }
+
+    function renderHistory() {
+      historyList.replaceChildren();
+      selectedChoices.forEach((choice) => {
+        historyList.appendChild(makeTextElement("li", "", choice));
+      });
+      historyPanel.hidden = selectedChoices.length === 0;
+    }
+
+    function shouldShowAccusation() {
+      if (hasConfessed || pendingExecution || accusationRound >= 2) return false;
+      if (isAccused) return chapterIndex > lastAccusationChapter && chapterIndex <= 3;
+      return chapterIndex >= 1 && chapterIndex <= 2 && scores.suspicion >= 2;
+    }
+
+    function renderAccusationChoices() {
+      const options = [
+        {
+          action: "confess",
+          title: "Confess to witchcraft.",
+          detail: "Some people confessed in hopes of avoiding immediate trial; confession did not establish guilt or guarantee release."
+        },
+        {
+          action: "refuse",
+          title: "Say nothing.",
+          detail: refusalCount === 0
+            ? "Remain silent. In this story, you are held and reexamined a few weeks later."
+            : "Remain silent again. In this fictional game, a second silence leads to hanging."
+        },
+        {
+          action: "accuse",
+          title: "Confess and name a neighbor.",
+          detail: "Some confessors named other people. Add a name and your character's reason; naming someone is a claim, not proof."
+        }
+      ];
+
+      accusationChoices.replaceChildren();
+      options.forEach((option) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "choice";
+        button.appendChild(makeTextElement("span", "choice-title", option.title));
+        button.appendChild(makeTextElement("span", "choice-detail", option.detail));
+        button.addEventListener("click", () => selectAccusationResponse(option.action));
+        accusationChoices.appendChild(button);
+      });
+    }
+
+    function showAccusation() {
+      isAccused = true;
+      accusationRound += 1;
+      lastAccusationChapter = chapterIndex;
+      accusationDate.textContent = accusationRound === 1
+        ? (chapterIndex === 1 ? "March, 1692" : "Spring, 1692")
+        : "A later examination, 1692";
+      accusationTitle.textContent = accusationRound === 1
+        ? "An accusation turns toward you"
+        : "You are examined again";
+      accusationCopy.textContent = accusationRound === 1
+        ? "Earlier choices have drawn suspicion. A neighbor names you in a complaint, and you are summoned to answer. An accusation is a claim, not proof."
+        : "A few weeks have passed since your last examination. You are now being reexamined. This is a fictional continuation; historical cases did not all follow the same course.";
+      accusationChoices.hidden = false;
+      accusationForm.hidden = true;
+      accusationForm.reset();
+      accusationResult.hidden = true;
+      accusationContinue.hidden = true;
+      accusationContinue.textContent = "Continue →";
+      accusationHint.textContent = "Choose how you will answer.";
+      renderAccusationChoices();
+      chapterContent.hidden = true;
+      accusationPanel.hidden = false;
+      accusationTitle.focus();
+    }
+
+    function selectAccusationResponse(action) {
+      accusationChoices.hidden = true;
+      if (action === "accuse") {
+        accusationForm.hidden = false;
+        accusedNeighbor.focus();
+        return;
+      }
+
+      if (action === "confess") {
+        hasConfessed = true;
+        isAccused = false;
+        selectedChoices.push("Confessed to witchcraft.");
+        accusationResult.textContent = "You confess. In this fictional route, your confession spares you an immediate trial, but you remain held until later proceedings in 1693, when you are released. Historically, confessions did not prove guilt or guarantee immediate release; legal release was not the same as personal forgiveness.";
+      } else {
+        refusalCount += 1;
+        selectedChoices.push("Chose to say nothing.");
+        if (refusalCount >= 2) {
+          pendingExecution = true;
+          accusationResult.textContent = "After your second silence, the court convicts and sentences you to be hanged in this fictional branch. This two-silence rule is invented; historical defendants who denied charges did not all meet the same fate.";
+          accusationContinue.textContent = "See your ending";
+        } else {
+          accusationResult.textContent = "You say nothing. Your case remains open, and you are held until another examination a few weeks later.";
+        }
+      }
+
+      accusationResult.hidden = false;
+      accusationContinue.hidden = false;
+      accusationHint.textContent = "Your response has been recorded.";
+    }
+
+    function renderChapter() {
+      const chapter = chapters[chapterIndex];
+      hasChosen = false;
+      chapterContent.hidden = false;
+      accusationPanel.hidden = true;
+      renderChapterImage(chapter.image);
+      chapterDate.textContent = chapter.date;
+      chapterTitle.textContent = chapter.title;
+      chapterCopy.replaceChildren();
+      chapter.paragraphs.forEach((paragraph) => {
+        chapterCopy.appendChild(makeTextElement("p", "", paragraph));
+      });
+      contextNote.textContent = chapter.note;
+      chapterCount.textContent = "Chapter " + (chapterIndex + 1) + " of " + chapters.length;
+      progressTrack.setAttribute("aria-valuenow", String(chapterIndex));
+      progressFill.style.width = (chapterIndex / chapters.length * 100) + "%";
+      renderHistory();
+
+      choicesEl.replaceChildren();
+      chapter.choices.forEach((choice, choiceIndex) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "choice";
+        button.appendChild(makeTextElement("span", "choice-title", choice.title));
+        button.appendChild(makeTextElement("span", "choice-detail", choice.detail));
+        button.addEventListener("click", () => selectChoice(choice, choiceIndex));
+        choicesEl.appendChild(button);
+      });
+      resultEl.hidden = true;
+      continueButton.hidden = true;
+      continueButton.textContent = "Continue →";
+      document.getElementById("choice-hint").textContent = "Choose one response to continue.";
+    }
+
+    function selectChoice(choice, choiceIndex) {
+      if (hasChosen) return;
+      hasChosen = true;
+      scores.record += choice.effect.record || 0;
+      scores.care += choice.effect.care || 0;
+      scores.caution += choice.effect.caution || 0;
+      scores.suspicion += choice.effect.suspicion || 0;
+      selectedChoices.push(chapters[chapterIndex].choices[choiceIndex].title);
+      Array.from(choicesEl.children).forEach((button, index) => {
+        button.disabled = true;
+        if (index === choiceIndex) button.setAttribute("aria-pressed", "true");
+      });
+      resultEl.textContent = choice.result;
+      resultEl.hidden = false;
+      continueButton.hidden = false;
+      continueButton.textContent = shouldShowAccusation() ? "Continue to examination →" : "Continue →";
+      document.getElementById("choice-hint").textContent = "Your choice is part of your story.";
+    }
+
+    function finishStory(outcome) {
+      chapterContent.hidden = true;
+      accusationPanel.hidden = true;
+      ending.hidden = false;
+      endingBranchNote.hidden = true;
+      const completedChapters = outcome === "execution" ? chapterIndex + 1 : chapters.length;
+      progressTrack.setAttribute("aria-valuenow", String(completedChapters));
+      progressFill.style.width = (completedChapters / chapters.length * 100) + "%";
+      chapterCount.textContent = outcome === "execution" ? "Story ended" : "Story complete";
+
+      if (outcome === "execution") {
+        endingTitle.textContent = "Hanged after saying nothing twice";
+        endingCopy.textContent = playerName + ", the court sentences you to be hanged after you remain silent at two examinations in this fictional branch. Historically, many people who denied the charges were executed, while others were acquitted; this two-silence rule is not a historical rule.";
+        endingNote.textContent = documentedExecutionNote;
+        endingBranchNote.textContent = "In your fictional story, a second silence leads to your hanging. The two-silence rule is invented; historical defendants who denied the charges did not all meet the same fate.";
+        endingBranchNote.hidden = false;
+        return;
+      }
+
+      const leadingValue = Math.max(scores.record, scores.care, scores.caution);
+      const leadingTrait = ["record", "care", "caution"].find((trait) => scores[trait] === leadingValue);
+      const endingData = endings[leadingTrait];
+      endingTitle.textContent = endingData.title;
+      endingCopy.textContent = playerName + ", " + endingData.copy.charAt(0).toLowerCase() + endingData.copy.slice(1);
+      endingNote.textContent = documentedOutcomesNote;
+      let branchNote = "";
+      if (hasConfessed) {
+        branchNote = "In your fictional path, you survive and are released after the later 1693 proceedings. Historically, confession did not guarantee immediate release.";
+      } else if (isAccused) {
+        branchNote = "In your fictional path, the later court acquits you; many historical defendants were also acquitted in 1693.";
+      }
+      if (accusedNeighbors.length > 0) {
+        accusedNeighbors.forEach((person) => {
+          if (person.convicted) {
+            branchNote += " You named " + person.name + " because your character's reason included " + person.triggerTerm + ". In this fictional branch, authorities rely on the spectral claim, put the invented neighbor on trial, and the court finds them guilty. This is a game outcome, not a claim about a real person's case: historical accusations involving spirits, apparitions, or spectral attacks were presented in court, but keywords alone did not determine a verdict.";
+          } else {
+            branchNote += " You named " + person.name + " (your character's stated reason: " + person.reason + "). In this fictional route, authorities examine the invented neighbor, but the claim cannot be substantiated and they are acquitted and released. The accusation does not prove guilt.";
+          }
+        });
+        branchNote += " Your confession may spare an immediate trial, while later proceedings clear your case and permit your release.";
+      }
+      endingBranchNote.textContent = branchNote;
+      endingBranchNote.hidden = !branchNote;
+    }
+
+    document.getElementById("name-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      playerName = nameInput.value.trim();
+      if (!playerName) {
+        nameInput.focus();
+        return;
+      }
+      playerGreeting.textContent = "Your story, " + playerName;
+      intro.hidden = true;
+      game.hidden = false;
+      chapterIndex = 0;
+      selectedChoices = [];
+      scores = { record: 0, care: 0, caution: 0, suspicion: 0 };
+      isAccused = false;
+      hasConfessed = false;
+      refusalCount = 0;
+      accusationRound = 0;
+      lastAccusationChapter = -1;
+      pendingExecution = false;
+      accusedNeighbors = [];
+      chapterContent.hidden = false;
+      accusationPanel.hidden = true;
+      ending.hidden = true;
+      renderChapter();
+      document.getElementById("chapter-title").focus();
+    });
+
+    continueButton.addEventListener("click", () => {
+      if (shouldShowAccusation()) {
+        showAccusation();
+        return;
+      }
+      chapterIndex += 1;
+      if (chapterIndex >= chapters.length) {
+        finishStory();
+        document.getElementById("ending-title").focus();
+        return;
+      }
+      renderChapter();
+      document.getElementById("chapter-title").focus();
+    });
+
+    accusationForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = accusedNeighbor.value.trim();
+      const reason = accusationReason.value.trim();
+      if (!name || !reason) {
+        if (!name) accusedNeighbor.focus();
+        else accusationReason.focus();
+        return;
+      }
+
+      const historicalAccusationTerms = [
+        "spirit",
+        "apparition",
+        "appiration",
+        "spectral",
+        "invisible shape",
+        "invisible form",
+        "bewitched",
+        "witchcraft"
+      ];
+      const matchedTerm = historicalAccusationTerms.find((term) =>
+        new RegExp("\\b" + term + "s?\\b", "i").test(reason)
+      );
+      const convicted = Boolean(matchedTerm);
+      accusedNeighbors.push({ name, reason, convicted, triggerTerm: matchedTerm });
+      hasConfessed = true;
+      isAccused = false;
+      selectedChoices.push("Confessed and named fictional neighbor " + name + ".");
+      accusationForm.hidden = true;
+      if (convicted) {
+        accusationResult.textContent = "You confess and name " + name + " (your character's stated reason: " + reason + "). Your confession may spare you an immediate trial, but it does not free you at once. In this fictional branch, authorities treat the mention of " + matchedTerm + " as spectral evidence, put " + name + " on trial, and the court finds them guilty. Historically, spectral claims were presented in Salem proceedings, but no keyword by itself determined a real person's verdict.";
+      } else {
+        accusationResult.textContent = "You confess and name " + name + " (your character's stated reason: " + reason + "). Your confession may spare you an immediate trial, but it does not free you at once. In this fictional route, authorities examine your neighbor, but the claim cannot be substantiated and the court acquits and releases " + name + ". Historically, confessions often aimed to avoid immediate trial and later proceedings cleared the jails.";
+      }
+      accusationResult.hidden = false;
+      accusationContinue.hidden = false;
+      accusationHint.textContent = "Your accusation has been recorded in this branch.";
+    });
+
+    document.getElementById("cancel-accusation").addEventListener("click", () => {
+      accusationForm.reset();
+      accusationForm.hidden = true;
+      accusationChoices.hidden = false;
+      accusationChoices.querySelector("button:last-child").focus();
+    });
+
+    accusationContinue.addEventListener("click", () => {
+      if (pendingExecution) {
+        finishStory("execution");
+        endingTitle.focus();
+        return;
+      }
+      if (refusalCount === 1 && accusationRound === 1) {
+        showAccusation();
+        return;
+      }
+      accusationPanel.hidden = true;
+      chapterContent.hidden = false;
+      chapterIndex += 1;
+      if (chapterIndex >= chapters.length) {
+        finishStory();
+        endingTitle.focus();
+        return;
+      }
+      renderChapter();
+      chapterTitle.focus();
+    });
+
+    document.getElementById("restart-button").addEventListener("click", () => {
+      selectedChoices = [];
+      scores = { record: 0, care: 0, caution: 0, suspicion: 0 };
+      chapterIndex = 0;
+      isAccused = false;
+      hasConfessed = false;
+      refusalCount = 0;
+      accusationRound = 0;
+      lastAccusationChapter = -1;
+      pendingExecution = false;
+      accusedNeighbors = [];
+      chapterContent.hidden = false;
+      accusationPanel.hidden = true;
+      ending.hidden = true;
+      renderChapter();
+      document.getElementById("chapter-title").focus();
+    });
+
+    document.getElementById("home-link").addEventListener("click", (event) => {
+      event.preventDefault();
+      game.hidden = true;
+      intro.hidden = false;
+      nameInput.value = playerName;
+      nameInput.focus();
+    });
+  </script>
+</body>
+</html>
